@@ -40,7 +40,6 @@ async function pageProbe() {
 async function init() {
   [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   $('version').textContent = 'v' + chrome.runtime.getManifest().version;
-  $('price').textContent = CFG.PRICE;
   const u = (tab && tab.url) || '';
   if (!/^https?:\/\//i.test(u)) { $('url').textContent = 'Open a regular web page (http/https) to analyze it.'; $('analyze').disabled = true; return; }
   currentUrl = u; origin = new URL(u).origin;
@@ -109,12 +108,6 @@ $('viewLh').addEventListener('click', () => chrome.tabs.create({ url: 'https://p
 $('saveKey').addEventListener('click', async () => { await chrome.storage.local.set({ psiKey: $('psiKey').value.trim() }); $('saveKey').textContent = 'Saved'; setTimeout(() => ($('saveKey').textContent = 'Save'), 1200); });
 
 // ---------- full-site brief ----------
-async function unlocked() {
-  if (!CFG.CHECKOUT_URL) return true;
-  const { license } = await sget('license');
-  return !!license && CFG.LICENSE_HASHES.includes(await sha256(license));
-}
-
 async function renderOffer(job) {
   const box = $('offerAction');
   if (job && job.status === 'running' && Date.now() - job.at < 180000) {
@@ -133,17 +126,6 @@ async function renderOffer(job) {
     return;
   }
   const err = job && job.status === 'error' ? '<div class="err">' + escHtml(job.error || 'Audit failed') + '</div>' : '';
-  if (!(await unlocked())) {
-    box.innerHTML = err + '<button class="primary offer-cta" id="buy">Get the full-site brief · ' + CFG.PRICE + '</button>' +
-      '<div class="row" style="margin-top:8px"><input id="lic" placeholder="License key" style="flex:1" /><button id="act">Activate</button></div><div class="small" id="licMsg">Already paid? Paste your license key.</div>';
-    $('buy').onclick = () => chrome.tabs.create({ url: CFG.CHECKOUT_URL });
-    $('act').onclick = async () => {
-      const k = $('lic').value.trim();
-      if (CFG.LICENSE_HASHES.includes(await sha256(k))) { await chrome.storage.local.set({ license: k }); renderOffer(job); }
-      else $('licMsg').textContent = 'Invalid license key.';
-    };
-    return;
-  }
   const d = await detectStack();
   box.innerHTML = err + '<div class="small">Pages to audit (one per line, max ' + CFG.MAX_PAGES + '):</div><textarea id="pages">' + escHtml(d.urls.slice(0, CFG.MAX_PAGES).join('\n')) + '</textarea>' +
     '<div class="row" style="margin-top:8px"><select id="stack">' + Object.entries(STACK_NAME).map(([k, v]) => '<option value="' + k + '"' + (k === d.stack ? ' selected' : '') + '>' + v + '</option>').join('') + '</select><button class="primary" id="runFull">Run full-site audit</button></div>';

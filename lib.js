@@ -4,21 +4,10 @@ const CFG = {
   MAX_PAGES: 10,
   RUNS: 3,            // runs per page per strategy, middle result kept
   CONCURRENCY: 3,
-  PRICE: '$19',
-  // Payment is optional. Leave CHECKOUT_URL empty and the full-site brief is open.
-  // To charge: create a Stripe/Lemon Squeezy payment link, put it here, and put
-  // the SHA-256 hex of each license key you sell in LICENSE_HASHES.
-  CHECKOUT_URL: '',
-  LICENSE_HASHES: [],
 };
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const esc = (s) => String(s ?? '').replace(/\|/g, '\\|').replace(/\s*\n\s*/g, ' ');
-
-async function sha256(s) {
-  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
-  return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
-}
 
 // ---------- PageSpeed Insights ----------
 async function psiRun(url, strategy, key, tries = 3) {
