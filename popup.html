@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><title>SpeedBrief</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;width:420px;font:13px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;color:#1c1b1a;background:#faf9f7}
+.hdr{padding:12px 16px;border-bottom:1px solid #e6e3de;display:flex;gap:8px;align-items:baseline}
+.hdr b{font-size:15px}.hdr span{color:#777;font-size:12px}
+.pad{padding:14px 16px}
+.url{word-break:break-all;color:#555;font-size:12px;margin-bottom:10px}
+.row{display:flex;gap:8px;margin-bottom:10px}
+select,input,textarea{font:inherit;padding:7px 8px;border:1px solid #cfcbc4;border-radius:6px;background:#fff}
+textarea{width:100%;height:120px;font-size:11px;font-family:ui-monospace,Menlo,monospace}
+button{font:inherit;padding:8px 12px;border-radius:6px;border:1px solid #cfcbc4;background:#fff;cursor:pointer}
+button.primary{background:#1c1b1a;color:#fff;border-color:#1c1b1a;font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+.row .primary{flex:1}
+.hidden{display:none!important}
+.scores{display:flex;gap:8px;margin:8px 0}
+.score{flex:1;text-align:center;background:#fff;border:1px solid #e6e3de;border-radius:8px;padding:8px 0}
+.num{font-size:22px;font-weight:700}.lbl{font-size:11px;color:#777}
+.good{color:#0a7d33}.warn{color:#b86e00}.bad{color:#c4271c}
+.stats{color:#555;margin-bottom:10px;display:flex;gap:12px}
+.actions{display:grid;gap:6px}
+.err{background:#fdecea;color:#8a1c14;padding:8px 10px;border-radius:6px;margin:6px 0}
+.loader{display:flex;gap:8px;align-items:center;color:#555;margin:6px 0}
+.spinner{width:14px;height:14px;border:2px solid #ccc;border-top-color:#1c1b1a;border-radius:50%;animation:s 1s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+.offer{margin-top:16px;background:#fff;border:1px solid #e6e3de;border-radius:10px;padding:14px}
+.offer-head{display:flex;justify-content:space-between;align-items:baseline}
+.offer-title{font-weight:700;font-size:15px}.offer-price{font-weight:800;font-size:18px}
+.offer-price small{font-weight:400;color:#777;font-size:12px;margin-left:4px}
+.offer ul{list-style:none;padding:0;margin:8px 0 12px}
+.offer li:before{content:"✓ ";color:#0a7d33;font-weight:700}
+.offer-cta{width:100%;padding:12px;font-size:14px}
+.small{font-size:11px;color:#777;margin-top:6px}
+.bar{height:8px;background:#eee;border-radius:4px;overflow:hidden;margin:8px 0}
+.bar>i{display:block;height:100%;background:#1c1b1a;width:0}
+details{margin-top:14px;font-size:12px}
+summary{cursor:pointer;color:#555}
+.footer{padding:10px 16px;border-top:1px solid #e6e3de;color:#888;font-size:11px}
+</style></head>
+<body>
+<div class="hdr"><b>SpeedBrief</b><span>PageSpeed → CLAUDE.md</span></div>
+<div class="pad">
+  <div class="url" id="url">…</div>
+  <div class="row">
+    <select id="strategy"><option value="mobile">Mobile</option><option value="desktop">Desktop</option></select>
+    <button class="primary" id="analyze">Analyze this page</button>
+  </div>
+  <div id="status"></div>
+  <div id="results" class="hidden">
+    <div class="scores" id="scores"></div>
+    <div class="stats" id="stats"></div>
+    <div class="actions">
+      <button class="primary" id="askClaude">Ask Claude to fix problems</button>
+      <button id="download">Download CLAUDE.md</button>
+      <button id="copy">Copy CLAUDE.md</button>
+      <button id="viewLh">View full Lighthouse report</button>
+    </div>
+  </div>
+
+  <div class="offer hidden" id="offer">
+    <div class="offer-head"><div class="offer-title">Full-site CLAUDE.md brief</div><div class="offer-price"><span id="price">$19</span><small>one-time</small></div></div>
+    <div class="small" style="margin-top:6px">The free brief covers this one page in one run. The full-site brief covers <b id="offerHost">the whole site</b>:</div>
+    <ul>
+      <li>Every key page, up to 10, not one URL</li>
+      <li>Mobile and desktop</li>
+      <li>3 runs per page, middle result kept</li>
+      <li>Real visitor data from Google's Chrome UX Report</li>
+      <li>Code fixes for your stack (WordPress, Shopify, Next.js)</li>
+      <li>Ranked and grouped into pull requests</li>
+      <li>One re-test after you deploy, before and after</li>
+    </ul>
+    <div id="offerAction"></div>
+    <div class="small">The free CLAUDE.md above stays free.</div>
+  </div>
+
+  <details>
+    <summary>Settings</summary>
+    <div class="row" style="margin-top:8px">
+      <input id="psiKey" placeholder="PageSpeed API key (optional, avoids rate limits)" style="flex:1" />
+      <button id="saveKey">Save</button>
+    </div>
+    <div class="small">Free key: Google Cloud Console, enable "PageSpeed Insights API". Stored only in this browser.</div>
+  </details>
+</div>
+<div class="footer"><span id="version"></span></div>
+<script src="lib.js"></script>
+<script src="popup.js"></script>
+</body></html>

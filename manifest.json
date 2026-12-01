@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "SpeedBrief: PageSpeed audits to CLAUDE.md",
+  "version": "1.0.0",
+  "description": "Run a PageSpeed Insights audit on any page and turn it into a CLAUDE.md fix plan for Claude Code. Full-site brief included.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "SpeedBrief: analyze this page"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.googleapis.com/*"
+  ]
+}
