@@ -1,3 +1,5 @@
+**English** · [Türkçe](translations/README.tr.md) · [Español](translations/README.es.md) · [Français](translations/README.fr.md) · [Deutsch](translations/README.de.md) · [Português (Brasil)](translations/README.pt-BR.md) · [Italiano](translations/README.it.md) · [Русский](translations/README.ru.md) · [日本語](translations/README.ja.md) · [한국어](translations/README.ko.md) · [简体中文](translations/README.zh-CN.md) · [العربية](translations/README.ar.md) · [हिन्दी](translations/README.hi.md)
+
 # SpeedBrief
 
 Chrome extension (Manifest V3). Runs a Google PageSpeed Insights audit on the current page and turns the result into a `CLAUDE.md` fix plan you can hand to Claude Code. A full-site mode audits up to 10 key pages (mobile + desktop, median of 3 runs) and produces one combined brief.
